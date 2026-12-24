@@ -1,0 +1,289 @@
+/* ---------- theme colors ---------- */
+body.dark {
+  --bg: #0f1020;
+  --card: #1a1b33;
+  --text: #ececf5;
+  --accent: #a78bfa;
+}
+
+body.light {
+  --bg: #f7f7fc;
+  --card: #ffffff;
+  --text: #1c1c2e;
+  --accent: #6d28d9;
+}
+
+/* ---------- common ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+}
+
+section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 80px 20px 40px;
+}
+
+section h2 {
+  margin-bottom: 20px;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  background: var(--card);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.3rem;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+}
+
+.menu a {
+  color: var(--text);
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+.menu a.active {
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent);
+}
+
+.nav-buttons button {
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 1.3rem;
+  margin-left: 10px;
+}
+
+.nav-buttons .menu-button {
+  display: none;
+}
+
+/* ---------- home ---------- */
+.home {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.home h1 {
+  font-size: 2.8rem;
+}
+
+.highlight {
+  color: var(--accent);
+}
+
+.typing {
+  min-height: 40px;
+}
+
+.photo {
+  width: 240px;
+  height: 240px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  color: white;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+}
+
+/* ---------- buttons, cards, tags ---------- */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 9px 20px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+}
+
+.button.outline {
+  background: none;
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.button.small {
+  padding: 2px 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.tag {
+  border: 1px solid var(--accent);
+  border-radius: 20px;
+  padding: 2px 12px;
+  font-size: 0.85rem;
+}
+
+.timeline {
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+  display: grid;
+  gap: 15px;
+}
+
+/* ---------- forms ---------- */
+input,
+textarea {
+  font: inherit;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #888;
+  background: var(--card);
+  color: var(--text);
+}
+
+.filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  gap: 5px;
+}
+
+form .button {
+  align-self: flex-start;
+}
+
+.error {
+  color: #ef4444;
+  font-size: 0.85rem;
+  min-height: 20px;
+}
+
+/* ---------- extras ---------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: #7c3aed;
+  z-index: 20;
+}
+
+.top-button {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #7c3aed;
+  color: white;
+  font-size: 1.3rem;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+}
+
+/* ---------- mobile ---------- */
+@media (max-width: 768px) {
+  .menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--card);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .nav-buttons .menu-button {
+    display: inline;
+  }
+
+  .home {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .home .row {
+    justify-content: center;
+  }
+
+  .home h1 {
+    font-size: 2rem;
+  }
+}
